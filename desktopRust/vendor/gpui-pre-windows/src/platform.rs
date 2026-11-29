@@ -1541,6 +1541,9 @@ fn open_target(target: impl AsRef<OsStr>) -> Result<()> {
 }
 
 fn open_target_in_explorer(target: &Path) -> Result<()> {
+    // The shell's name parser rejects `/` separators.
+    let target = PathBuf::from(target.to_string_lossy().replace('/', "\\"));
+    let target = target.as_path();
     let dir = target.parent().context("No parent folder found")?;
     let desktop = unsafe { SHGetDesktopFolder()? };
 
